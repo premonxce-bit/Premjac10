@@ -443,13 +443,8 @@
     </section>
   </main>
 
-  <!-- Floating Creator Pill -->
-  <a href="#creator-tribute" onclick="scrollToCreator(event)" class="no-print fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-300 border-2 border-amber-400 text-xs font-extrabold shadow-xl hover:scale-105 transition">
-    ✨ Created by Prem Kumar
-  </a>
-
   <!-- ==================== PREM KUMAR CREATOR & TRIBUTE SECTION ==================== -->
-  <footer id="creator-tribute" class="max-w-7xl w-full mx-auto px-4 pb-16 pt-4">
+  <footer id="creator-tribute" class="max-w-7xl w-full mx-auto px-4 pb-20 pt-4">
     <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-950 text-white border-2 border-amber-400/40 shadow-2xl">
       <div class="h-1.5 bg-gradient-to-r from-amber-400 via-indigo-400 to-amber-500"></div>
       <div class="p-6 sm:p-8 space-y-6">
@@ -590,7 +585,7 @@
   </div>
 
   <!-- Exam Body -->
-  <div class="max-w-7xl w-full mx-auto px-4 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
+  <div class="max-w-7xl w-full mx-auto px-4 pt-5 pb-20 grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
     <!-- Question Area -->
     <div class="lg:col-span-8 bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 flex flex-col justify-between min-h-[460px]">
       <div>
@@ -665,7 +660,7 @@
     </div>
   </header>
 
-  <main class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-4 pt-6 pb-20 space-y-5 flex-1">
     <!-- Top Summary Banner -->
     <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-xl border border-amber-400/40 flex flex-wrap items-center justify-between gap-5">
       <div class="space-y-1">
@@ -705,6 +700,16 @@
     <!-- Tab 2: MCQ Answer Key -->
     <div id="res-panel-mcq" class="hidden space-y-3"></div>
   </main>
+</div>
+
+<!-- ==================== FLOATING CREATOR PILL (ALL PAGES) ==================== -->
+<div class="no-print fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5">
+  <a href="#creator-tribute" onclick="scrollToCreator(event)" class="inline-flex items-center px-3.5 py-2.5 rounded-full bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-300 border-2 border-amber-400 text-xs font-extrabold shadow-xl hover:scale-105 transition">
+    Created by Prem GenZ
+  </a>
+  <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" onclick="trackGA('youtube_pill_click', { location: 'floating_corner_icon' })" aria-label="Prem GenZ YouTube Channel" title="Prem GenZ — YouTube Channel" class="w-10 h-10 rounded-full bg-red-600 hover:bg-red-700 text-white border-2 border-amber-300 flex items-center justify-center shadow-xl hover:scale-105 transition shrink-0">
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+  </a>
 </div>
 
 <!-- ==================== PRINT-ONLY JAC BOARD MARKSHEET ==================== -->
@@ -4776,7 +4781,7 @@ const Q_BANK = {
       },
       {
         "c": 4,
-        "q": "कः बन्धुः नास्ति उद्यमसमो? (किसके समान कोई मित्र नहीं है?)",
+        "q": "केन समः बन्धुः नास्ति? (किसके समान कोई मित्र नहीं है?)",
         "o": [
           "धनम्",
           "उद्यमः (परिश्रमः)",
@@ -5339,6 +5344,19 @@ function restoreCurrentHistoryState() {
 
 function scrollToCreator(e) {
   if (e) e.preventDefault();
+  if (typeof trackGA === "function") trackGA("creator_pill_click", { view: currentView });
+  if (currentView === "exam") {
+    showToast("ℹ️ पहले टेस्ट सबमिट या Exit करें, फिर Creator डिटेल खुलेगी।");
+    return;
+  }
+  if (currentView === "result") {
+    exitResultToTab(tabBeforeResult || "launcher");
+    setTimeout(() => {
+      const el = document.getElementById("creator-tribute");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 80);
+    return;
+  }
   const el = document.getElementById("creator-tribute");
   if (el) el.scrollIntoView({ behavior: "smooth" });
 }
