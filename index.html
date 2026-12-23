@@ -26,7 +26,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Noto+Serif+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #f4f6fb;
@@ -72,7 +72,7 @@
 
 <!-- ==================== EDIT STUDENT NAME MODAL ==================== -->
 <div id="name-modal" class="hidden fixed inset-0 z-[110] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
     <h3 class="font-classic text-lg font-extrabold text-slate-900 mb-1">🎓 Enter Student Name</h3>
     <p class="text-xs text-slate-500 mb-4">This name will appear in the Exam Hall and on your printable JAC Practice Marksheet.</p>
     <input id="student-name-input" type="text" maxlength="40" onkeydown="handleNameKeydown(event)" placeholder="e.g., Rahul Kumar / Priya Kumari" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-600 focus:outline-none text-sm font-semibold mb-4">
@@ -85,11 +85,11 @@
 
 <!-- ==================== SUBMIT CONFIRMATION MODAL ==================== -->
 <div id="submit-modal" class="hidden fixed inset-0 z-[110] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
     <h3 class="font-classic text-lg font-extrabold text-slate-900 mb-2">📝 Submit Exam Paper?</h3>
-    <div id="submit-modal-details" class="text-sm text-slate-600 space-y-1.5 mb-5 bg-stone-50 p-3.5 rounded-xl border border-stone-200"></div>
+    <div id="submit-modal-details" class="text-sm text-slate-600 space-y-1.5 mb-5 bg-slate-50 p-3.5 rounded-xl border border-slate-200"></div>
     <div class="flex justify-end gap-2.5">
-      <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-stone-300 text-slate-700 text-sm font-bold hover:bg-stone-50">Review Paper</button>
+      <button type="button" onclick="closeSubmitModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">Review Paper</button>
       <button type="button" onclick="finalizeExamSubmission()" class="px-5 py-2.5 rounded-xl bg-indigo-700 text-white text-sm font-bold hover:bg-indigo-800 shadow-md">Yes, Submit ✔</button>
     </div>
   </div>
@@ -97,7 +97,7 @@
 
 <!-- ==================== EXIT EXAM CONFIRMATION MODAL ==================== -->
 <div id="exit-exam-modal" class="hidden fixed inset-0 z-[115] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
+  <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
     <h3 class="font-classic text-lg font-extrabold text-slate-900 mb-2">⬅ Exit Exam Hall?</h3>
     <p class="text-sm text-slate-600 mb-5 bg-amber-50 p-3.5 rounded-xl border border-amber-200 leading-relaxed">
       If you exit now, your unsaved answers for this ongoing test will be cleared. Do you want to go back to the Home Portal?
@@ -129,6 +129,10 @@
         <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 border border-red-400/60 text-white text-xs font-extrabold shadow-sm transition">
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>Prem GenZ • Join Family</span>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-amber-300/45 text-white text-xs font-extrabold shadow-sm transition">
+          <svg class="w-4 h-4 fill-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
+          <span>GenZ Family • All Updates</span>
         </a>
         <button type="button" onclick="openNameModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-indigo-300/35 text-white text-xs font-bold transition">
           <span>🎓</span>
@@ -384,22 +388,43 @@
           </p>
         </div>
 
-        <!-- YouTube Channel Family Banner -->
-        <div class="rounded-2xl bg-gradient-to-r from-red-950/90 via-slate-900 to-red-950/90 border border-red-500/40 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0 ring-2 ring-red-400/40">
-              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <!-- Official Community Channels (YouTube + WhatsApp) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- YouTube Channel -->
+          <div class="rounded-2xl bg-gradient-to-r from-red-950/90 via-slate-900 to-slate-900 border border-red-500/40 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0 ring-2 ring-red-400/40">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">YouTube Channel</span>
+                <h3 class="font-classic text-lg sm:text-xl font-black text-white leading-tight">Prem GenZ</h3>
+                <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Subscribe on YouTube and join the Prem GenZ family.</p>
+              </div>
             </div>
-            <div>
-              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">YouTube Channel</span>
-              <h3 class="font-classic text-lg sm:text-xl font-black text-white leading-tight">Prem GenZ</h3>
-              <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Subscribe on YouTube and join the Prem GenZ family.</p>
-            </div>
+            <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-red-600/30 transition active:scale-[0.98]">
+              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <span>Subscribe &amp; Join Family</span>
+            </a>
           </div>
-          <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-red-600/30 transition active:scale-[0.98]">
-            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-            <span>Subscribe &amp; Join Family</span>
-          </a>
+
+          <!-- WhatsApp Channel -->
+          <div class="rounded-2xl bg-gradient-to-r from-indigo-950/90 via-slate-900 to-slate-900 border border-amber-400/45 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-slate-800 border border-amber-400/45 flex items-center justify-center shadow-lg shrink-0">
+                <svg class="w-6 h-6 fill-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
+              </div>
+              <div>
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">WhatsApp Channel</span>
+                <h3 class="font-classic text-lg sm:text-xl font-black text-white leading-tight">GenZ Family</h3>
+                <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Follow for all updates — JAC Board news, notes &amp; exam alerts.</p>
+              </div>
+            </div>
+            <a href="https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+              <svg class="w-4 h-4 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
+              <span>Follow for All Updates</span>
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -490,25 +515,25 @@
         <div id="q-subj-area" class="hidden space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-600">
             <span>✍️ Answer Sheet (Write clearly in points):</span>
-            <span id="subj-word-info" class="px-2.5 py-0.5 rounded-md bg-stone-100 text-slate-700">Words: 0 | Target: 30-40 words</span>
+            <span id="subj-word-info" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Words: 0 | Target: 30-40 words</span>
           </div>
           <textarea id="subj-textarea" oninput="handleSubjInput()" placeholder="Write your answer here (Hindi / English)..." class="ruled-notebook w-full min-h-[240px] p-4 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none text-sm sm:text-base text-slate-900 resize-y"></textarea>
         </div>
       </div>
 
       <!-- Footer Controls -->
-      <div class="pt-5 mt-6 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="pt-5 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="prevQuestion()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-stone-50">⬅ Previous</button>
+          <button type="button" onclick="prevQuestion()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50">⬅ Previous</button>
           <button type="button" onclick="toggleMarkForReview()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold">📌 Mark Review</button>
-          <button type="button" onclick="clearCurrentAnswer()" class="px-3.5 py-2 rounded-xl border border-stone-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-stone-50">🧹 Clear</button>
+          <button type="button" onclick="clearCurrentAnswer()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50">🧹 Clear</button>
         </div>
         <button type="button" onclick="saveAndNextQuestion()" class="px-5 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-extrabold shadow-md">Save &amp; Next ➡</button>
       </div>
     </div>
 
     <!-- Question Palette Sidebar -->
-    <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-stone-200 p-4 h-fit lg:sticky lg:top-24">
+    <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 h-fit lg:sticky lg:top-24">
       <div class="flex items-center justify-between mb-3">
         <h4 class="text-sm font-extrabold text-slate-900">Question Palette</h4>
         <span id="pal-done-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold">0 Attempted</span>
@@ -5302,10 +5327,25 @@ function initApp() {
   setupHistoryNavigation();
 }
 
-const TOTAL_CHAPTERS = Object.values(SYLLABUS).reduce((acc, arr) => acc + arr.length, 0);
+const ALL_CHAPTER_IDS = Object.values(SYLLABUS).flatMap(arr => arr.map(ch => ch.id));
+const TOTAL_CHAPTERS = ALL_CHAPTER_IDS.length;
+
+function getCompletedChapterCount() {
+  return ALL_CHAPTER_IDS.reduce((acc, id) => acc + (completedChapters[id] ? 1 : 0), 0);
+}
+
+function scrollTopInstant() {
+  try { scrollTopInstant(); }
+  catch { window.scrollTo(0, 0); }
+}
+
+function formatNowDate() {
+  try { return new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }); }
+  catch { return new Date().toLocaleString(); }
+}
 
 function updateNavbarChapCount() {
-  const done = Object.values(completedChapters).filter(Boolean).length;
+  const done = getCompletedChapterCount();
   document.getElementById("nav-chap-count").textContent = `${done}/${TOTAL_CHAPTERS}`;
 }
 
@@ -5326,7 +5366,7 @@ function switchTab(tab, fromPopState = false) {
   }
   if (tab === "syllabus") renderSyllabus();
   if (tab === "history") renderHistory();
-  window.scrollTo({ top: 0, behavior: "instant" });
+  scrollTopInstant();
 }
 
 function goBackHome() {
@@ -5578,7 +5618,7 @@ function startExam(config) {
   renderPalette();
   startTimer();
   trackGA("test_started", { subject: activeExam.subject, mode: activeExam.modeLabel });
-  window.scrollTo({ top: 0, behavior: "instant" });
+  scrollTopInstant();
 }
 
 function startTimer() {
@@ -5699,12 +5739,17 @@ function renderExamQuestion() {
 }
 
 function handleSubjInput() {
+  if (!activeExam) return;
   const idx = activeExam.currentIndex;
   const val = document.getElementById("subj-textarea").value;
-  activeExam.answers[idx] = val.trim() ? val : null;
+  const wasFilled = activeExam.answers[idx] !== null && activeExam.answers[idx] !== "";
+  const nowFilled = val.trim().length > 0;
+  activeExam.answers[idx] = nowFilled ? val : null;
   updateWordCounter(val, activeExam.questions[idx].marks);
-  renderSectionTabs();
-  renderPalette();
+  if (wasFilled !== nowFilled) {
+    renderSectionTabs();
+    renderPalette();
+  }
 }
 
 function updateWordCounter(text, marks) {
@@ -5714,22 +5759,26 @@ function updateWordCounter(text, marks) {
 }
 
 function jumpToQuestion(idx) {
+  if (!activeExam || idx < 0 || idx >= activeExam.questions.length) return;
   activeExam.currentIndex = idx;
   renderExamQuestion();
   renderPalette();
 }
-function prevQuestion() { if (activeExam.currentIndex > 0) jumpToQuestion(activeExam.currentIndex - 1); }
+function prevQuestion() { if (activeExam && activeExam.currentIndex > 0) jumpToQuestion(activeExam.currentIndex - 1); }
 function saveAndNextQuestion() {
+  if (!activeExam) return;
   if (activeExam.currentIndex < activeExam.questions.length - 1) jumpToQuestion(activeExam.currentIndex + 1);
   else openSubmitModal();
 }
 function toggleMarkForReview() {
+  if (!activeExam) return;
   const i = activeExam.currentIndex;
   activeExam.marked[i] = !activeExam.marked[i];
   renderPalette();
   showToast(activeExam.marked[i] ? "📌 Marked for review" : "Review mark removed");
 }
 function clearCurrentAnswer() {
+  if (!activeExam) return;
   activeExam.answers[activeExam.currentIndex] = null;
   renderExamQuestion();
   renderPalette();
@@ -5766,6 +5815,7 @@ function renderPalette() {
 }
 
 function openSubmitModal() {
+  if (!activeExam) return;
   const secs = [...new Set(activeExam.questions.map(q => q.section))];
   const lines = secs.map(s => {
     const r = activeExam.sectionRules[s];
@@ -5839,6 +5889,7 @@ function getOfflineSmartSuggestion(studentAns, keywords, maxMarks) {
 }
 
 function finalizeExamSubmission() {
+  if (!activeExam) return;
   closeSubmitModal();
   clearInterval(examTimerId);
 
@@ -5862,7 +5913,7 @@ function finalizeExamSubmission() {
   const record = {
     id: "REC_" + Date.now(),
     studentName,
-    dateStr: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+    dateStr: formatNowDate(),
     title: activeExam.title,
     subject: activeExam.subject,
     modeLabel: activeExam.modeLabel,
@@ -5910,7 +5961,7 @@ function openResultView(recId, fromExam = false) {
     document.getElementById("save-eval-btn").classList.add("hidden");
     switchResultTab("mcq");
   }
-  window.scrollTo({ top: 0, behavior: "instant" });
+  scrollTopInstant();
 }
 
 function renderResultHeader(rec) {
@@ -6012,7 +6063,7 @@ function renderResultPanels(rec) {
         <div class="text-xs space-y-1">
           <div><strong>Your Answer:</strong> <span class="${it.isCorrect ? 'text-emerald-700' : 'text-red-600'} font-bold">${escapeHtml(userTxt)}</span></div>
           <div><strong>Correct Answer:</strong> <span class="text-emerald-700 font-bold">${escapeHtml(rightTxt)}</span></div>
-          ${it.explanation ? `<div class="mt-1.5 bg-stone-50 p-2 rounded-lg text-slate-600">💡 <strong>Explanation:</strong> ${escapeHtml(it.explanation)}</div>` : ""}
+          ${it.explanation ? `<div class="mt-1.5 bg-slate-50 p-2 rounded-lg text-slate-600">💡 <strong>Explanation:</strong> ${escapeHtml(it.explanation)}</div>` : ""}
         </div>
       `;
       mcqPanel.appendChild(card);
@@ -6031,8 +6082,10 @@ function awardSelfMarks(recId, itemIdx, marks) {
   rec.pct = rec.maxMarks ? Math.round((rec.obtainedMarks / rec.maxMarks) * 100) : 0;
   rec.division = getJACDivision(rec.pct);
   saveHistory();
+  const prevScrollY = window.scrollY;
   renderResultHeader(rec);
   renderResultPanels(rec);
+  window.scrollTo(0, prevScrollY);
 }
 
 function saveFinalEvaluation() {
@@ -6101,7 +6154,7 @@ function exitResultToTab(tab, fromPopState = false) {
   if (!fromPopState) {
     safeReplaceState({ portalView: "home", tab: currentTab });
   }
-  window.scrollTo({ top: 0, behavior: "instant" });
+  scrollTopInstant();
 }
 
 /* ============================================================================
@@ -6109,7 +6162,7 @@ function exitResultToTab(tab, fromPopState = false) {
    ============================================================================ */
 function renderSyllabus() {
   const totalCh = TOTAL_CHAPTERS;
-  const doneCh = Object.values(completedChapters).filter(Boolean).length;
+  const doneCh = getCompletedChapterCount();
   const pct = Math.round((doneCh / totalCh) * 100);
   document.getElementById("syl-overall-text").textContent = `${doneCh} / ${totalCh} Completed (${pct}%)`;
   document.getElementById("syl-overall-bar").style.width = `${pct}%`;
@@ -6147,7 +6200,7 @@ function renderSyllabus() {
     if (currentSylSubj !== "ALL" && currentSylSubj !== s) return;
     SYLLABUS[s].forEach((ch, idx) => {
       if (currentSylPrio !== "ALL" && ch.p !== currentSylPrio) return;
-      if (currentSylSearch && !(`${ch.n} ${ch.tip} ${SUBJECT_META[s].short}`.toLowerCase().includes(currentSylSearch))) return;
+      if (currentSylSearch && !(`${ch.n} ${ch.tip} ${s} ${SUBJECT_META[s].short} ${SUBJECT_META[s].label}`.toLowerCase().includes(currentSylSearch))) return;
       shown++;
       const checked = !!completedChapters[ch.id];
       const badgeCls = ch.p === "Must-Do" ? "bg-rose-100 text-rose-700" : ch.p === "Medium" ? "bg-amber-100 text-amber-800" : "bg-sky-100 text-sky-800";
@@ -6232,7 +6285,7 @@ function renderHistory() {
   const total = testHistory.length;
   const avg = total ? Math.round(testHistory.reduce((s, r) => s + r.pct, 0) / total) : 0;
   const best = total ? Math.max(...testHistory.map(r => r.pct)) : 0;
-  const doneCh = Object.values(completedChapters).filter(Boolean).length;
+  const doneCh = getCompletedChapterCount();
 
   document.getElementById("stat-total-tests").textContent = total;
   document.getElementById("stat-avg-pct").textContent = avg + "%";
@@ -6246,7 +6299,7 @@ function renderHistory() {
   }
 
   wrap.innerHTML = testHistory.map(r => `
-    <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-stone-50">
+    <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50">
       <div>
         <div class="text-sm font-extrabold text-slate-900">${escapeHtml(r.title)}</div>
         <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.dateStr)} • ${escapeHtml(SUBJECT_META[r.subject]?.short || r.subject)} • <strong>${r.obtainedMarks}/${r.maxMarks} (${r.pct}%)</strong> • <span class="text-indigo-700 font-bold">${escapeHtml(r.division)}</span></div>
