@@ -54,7 +54,7 @@
     #print-marksheet { display: none; }
     @media print {
       body { background: #ffffff !important; color: #000000 !important; }
-      #app-shell, #exam-hall-view, #result-view, #toast-box, #submit-modal, #name-modal, #exit-exam-modal, .no-print {
+      #app-shell, #exam-hall-view, #result-view, #toast-box, #submit-modal, #name-modal, #exit-exam-modal, #share-modal, .no-print {
         display: none !important;
       }
       #print-marksheet {
@@ -109,6 +109,75 @@
   </div>
 </div>
 
+<!-- ==================== SHARE CHANNELS MODAL ==================== -->
+<div id="share-modal" class="hidden fixed inset-0 z-[115] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleShareBackdropClick(event)">
+  <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4">
+    <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+      <div>
+        <h3 class="font-classic text-lg font-extrabold text-slate-900">📤 Share Website &amp; Channels</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Share directly with friends on WhatsApp or any app</p>
+      </div>
+      <button type="button" onclick="closeShareModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-sm flex items-center justify-center">✕</button>
+    </div>
+
+    <div class="space-y-3">
+      <!-- Share Full Website Link -->
+      <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-950 text-amber-300 font-classic font-black text-sm flex items-center justify-center shrink-0">PK</div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900 truncate">Full Website Link</div>
+            <div id="share-website-url-preview" class="text-[11px] font-semibold text-slate-500 truncate">Live Practice Portal URL</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="copyWebsiteLink()" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">Copy</button>
+          <button type="button" onclick="shareWebsiteWhatsApp()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm"><svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Share</span></button>
+        </div>
+      </div>
+
+      <!-- Share YouTube Channel -->
+      <div class="p-3.5 rounded-xl bg-red-50/70 border border-red-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900 truncate">Prem GenZ</div>
+            <div class="text-[11px] font-semibold text-slate-500">YouTube Channel</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="copyChannelLink('youtube')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">Copy</button>
+          <button type="button" onclick="shareChannel('youtube')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm"><svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Share</span></button>
+        </div>
+      </div>
+
+      <!-- Share WhatsApp Channel -->
+      <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 border border-amber-400/60 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 fill-[#25D366]" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900 truncate">GenZ Family</div>
+            <div class="text-[11px] font-semibold text-slate-500">WhatsApp Channel</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="copyChannelLink('whatsapp')" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold">Copy</button>
+          <button type="button" onclick="shareChannel('whatsapp')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm"><svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Share</span></button>
+        </div>
+      </div>
+
+      <!-- Share Both Channels Together -->
+      <button type="button" onclick="shareChannel('both')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 hover:from-black hover:to-black text-amber-300 border border-amber-400/60 text-xs sm:text-sm font-extrabold shadow-md flex items-center justify-center gap-2 transition active:scale-[0.99]">
+        <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span>Share Both Channels (YouTube + WhatsApp)</span>
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MAIN PORTAL SHELL ==================== -->
 <div id="app-shell" class="flex-1 flex flex-col">
   <!-- Royal Navy & Classic Gold Top Navbar -->
@@ -132,8 +201,12 @@
         </a>
         <a href="https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-amber-300/45 text-white text-xs font-extrabold shadow-sm transition">
           <svg class="w-4 h-4 fill-[#25D366] shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
-          <span>GenZ Family • All Updates</span>
+          <span>Join GenZ Family</span>
         </a>
+        <button type="button" onclick="shareWebsite()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-sm transition">
+          <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+          <span>Share Website</span>
+        </button>
         <button type="button" onclick="openNameModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-indigo-300/35 text-white text-xs font-bold transition">
           <span>🎓</span>
           <span id="nav-student-name">Student (Edit Name)</span>
@@ -193,11 +266,23 @@
             </div>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] sm:text-xs font-bold text-indigo-100">
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">✅ 100% Free Online Practice</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">🎯 Real JAC Board Exam Pattern</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">⏱️ Live Timer &amp; Instant Score</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">✍️ Self Copy Check &amp; Print Marksheet</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15">
+          <div class="flex flex-wrap gap-2 text-[11px] sm:text-xs font-bold text-indigo-100">
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">✅ 100% Free Online Practice</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">🎯 Real JAC Board Exam Pattern</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">⏱️ Live Timer &amp; Instant Score</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/10 border border-white/15">✍️ Self Copy Check &amp; Print Marksheet</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="shareWebsite()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold shadow-md transition active:scale-[0.98]">
+              <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+              <span>Share Website Link</span>
+            </button>
+            <button type="button" onclick="copyWebsiteLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-extrabold transition active:scale-[0.98]">
+              <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -402,10 +487,16 @@
                 <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Subscribe on YouTube and join the Prem GenZ family.</p>
               </div>
             </div>
-            <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-red-600/30 transition active:scale-[0.98]">
-              <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              <span>Subscribe &amp; Join Family</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-red-600/30 transition active:scale-[0.98]">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>Subscribe &amp; Join Family</span>
+              </a>
+              <button type="button" onclick="shareChannel('youtube')" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-extrabold transition active:scale-[0.98]">
+                <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                <span>Share</span>
+              </button>
+            </div>
           </div>
 
           <!-- WhatsApp Channel -->
@@ -417,13 +508,19 @@
               <div>
                 <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">WhatsApp Channel</span>
                 <h3 class="font-classic text-lg sm:text-xl font-black text-white leading-tight">GenZ Family</h3>
-                <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Follow for all updates — JAC Board news, notes &amp; exam alerts.</p>
+                <p class="text-xs sm:text-sm text-indigo-100/85 mt-0.5">Join GenZ Family.</p>
               </div>
             </div>
-            <a href="https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
-              <svg class="w-4 h-4 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
-              <span>Follow for All Updates</span>
-            </a>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg shadow-amber-500/20 transition active:scale-[0.98]">
+                <svg class="w-4 h-4 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.494 2 2 6.494 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.106-1.338a9.986 9.986 0 0 0 4.925 1.298h.004c5.536 0 10.03-4.494 10.03-10.031C22.065 6.494 17.567 2 12.031 2zm5.847 14.17c-.246.693-1.44 1.326-1.995 1.409-.513.077-1.16.109-1.872-.118-.434-.139-.99-.322-1.703-.63-2.997-1.294-4.953-4.316-5.103-4.516-.15-.2-1.22-1.622-1.22-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .398.002.573.01.184.009.43-.07.673.514.249.6.847 2.071.922 2.221.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.315.39-.449.524-.149.149-.304.312-.131.611.174.299.774 1.277 1.662 2.069 1.142 1.018 2.104 1.334 2.403 1.483.299.15.473.125.648-.075.174-.2.747-.873.947-1.172.199-.299.399-.249.673-.15.274.1 1.744.823 2.043.972.299.15.498.225.573.349.075.125.075.723-.172 1.416z"/></svg>
+                <span>Join Family</span>
+              </a>
+              <button type="button" onclick="shareChannel('whatsapp')" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 text-xs sm:text-sm font-extrabold transition active:scale-[0.98]">
+                <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                <span>Share</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -5269,6 +5366,11 @@ function setupHistoryNavigation() {
       restoreCurrentHistoryState();
       return;
     }
+    if (!document.getElementById("share-modal").classList.contains("hidden")) {
+      closeShareModal();
+      restoreCurrentHistoryState();
+      return;
+    }
 
     // Inside Exam Hall: show exit confirmation instead of closing app
     if (currentView === "exam") {
@@ -5335,7 +5437,7 @@ function getCompletedChapterCount() {
 }
 
 function scrollTopInstant() {
-  try { scrollTopInstant(); }
+  try { window.scrollTo({ top: 0, behavior: "instant" }); }
   catch { window.scrollTo(0, 0); }
 }
 
@@ -6311,11 +6413,177 @@ function renderHistory() {
   `).join("");
 }
 
+
+/* ============================================================================
+   DIRECT CHANNEL SHARE ENGINE (MOBILE NATIVE SHARE + WHATSAPP / COPY FALLBACK)
+   ============================================================================ */
+const CHANNEL_LINKS = {
+  youtube: {
+    name: "Prem GenZ (YouTube)",
+    title: "Prem GenZ — YouTube Channel",
+    text: "Join Prem GenZ Family on YouTube:",
+    url: "https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP"
+  },
+  whatsapp: {
+    name: "GenZ Family (WhatsApp)",
+    title: "GenZ Family — WhatsApp Channel",
+    text: "Join GenZ Family on WhatsApp:",
+    url: "https://whatsapp.com/channel/0029VbEoi7Z05MUgPUX9ma3Z"
+  }
+};
+
+const WEBSITE_SHARE_META = {
+  title: "JAC Board Class 10 (Matric) 2027 — Free Online Practice Portal",
+  text: "JAC Board Class 10 (Matric) 2027 Free Online Practice Portal (100 Chapters, 80M Board Mock & 44M Chapter Test) by Prem Kumar:"
+};
+
+function getWebsiteUrl() {
+  return (window.location.href || "").split("#")[0];
+}
+
+function isLiveWebUrl() {
+  return window.location.protocol === "http:" || window.location.protocol === "https:";
+}
+
+function copyWebsiteLink() {
+  const url = getWebsiteUrl();
+  if (!isLiveWebUrl()) {
+    showToast("ℹ️ Upload to GitHub Pages first to copy your live website link!");
+    return;
+  }
+  copyTextFallback(url).then(() => {
+    if (typeof trackGA === "function") trackGA("website_link_copied", { url });
+    showToast("📋 Full website link copied!");
+  });
+}
+
+function shareWebsiteWhatsApp() {
+  const url = getWebsiteUrl();
+  if (!isLiveWebUrl()) {
+    showToast("ℹ️ Upload to GitHub Pages first to share your live website link!");
+    return;
+  }
+  closeShareModal();
+  const fullText = `${WEBSITE_SHARE_META.text}\n${url}`;
+  if (typeof trackGA === "function") trackGA("website_shared", { method: "whatsapp" });
+  openWhatsAppShareFallback(fullText);
+}
+
+function shareWebsite() {
+  const url = getWebsiteUrl();
+  if (!isLiveWebUrl()) {
+    showToast("ℹ️ Upload to GitHub Pages first — live website link will share automatically!");
+    return;
+  }
+  const fullText = `${WEBSITE_SHARE_META.text}\n${url}`;
+  if (typeof trackGA === "function") trackGA("website_shared", { method: "direct" });
+  if (navigator.share) {
+    navigator.share({
+      title: WEBSITE_SHARE_META.title,
+      text: WEBSITE_SHARE_META.text,
+      url: url
+    }).catch((err) => {
+      if (err && err.name === "AbortError") return;
+      openWhatsAppShareFallback(fullText);
+    });
+  } else {
+    openWhatsAppShareFallback(fullText);
+  }
+}
+
+function openShareModal() {
+  const prev = document.getElementById("share-website-url-preview");
+  if (prev) prev.textContent = isLiveWebUrl() ? getWebsiteUrl() : "Upload to GitHub Pages for live URL";
+  document.getElementById("share-modal").classList.remove("hidden");
+}
+
+function closeShareModal() {
+  document.getElementById("share-modal").classList.add("hidden");
+}
+
+function handleShareBackdropClick(e) {
+  if (e && e.target === document.getElementById("share-modal")) {
+    closeShareModal();
+  }
+}
+
+function copyTextFallback(txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(txt).catch(() => legacyCopy(txt));
+  }
+  legacyCopy(txt);
+  return Promise.resolve();
+}
+
+function legacyCopy(txt) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  } catch {}
+}
+
+function copyChannelLink(type) {
+  const ch = CHANNEL_LINKS[type];
+  if (!ch) return;
+  copyTextFallback(ch.url).then(() => {
+    showToast(`📋 ${ch.name} link copied!`);
+  });
+}
+
+function openWhatsAppShareFallback(fullText) {
+  copyTextFallback(fullText);
+  const waShareUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(fullText);
+  window.open(waShareUrl, "_blank", "noopener,noreferrer");
+  showToast("📤 Opening WhatsApp Share... (Link copied too!)");
+}
+
+function shareChannel(type) {
+  closeShareModal();
+  if (typeof trackGA === "function") trackGA("channel_shared", { channel: type });
+
+  if (type === "both") {
+    const portalLine = (window.location.protocol === "http:" || window.location.protocol === "https:")
+      ? `\nFree Practice Portal: ${window.location.href}`
+      : "";
+    const fullText = `Join GenZ Family!\nYouTube (Prem GenZ): ${CHANNEL_LINKS.youtube.url}\nWhatsApp (GenZ Family): ${CHANNEL_LINKS.whatsapp.url}${portalLine}`;
+    if (navigator.share) {
+      navigator.share({ title: "Prem GenZ & GenZ Family", text: fullText }).catch((err) => {
+        if (err && err.name === "AbortError") return;
+        openWhatsAppShareFallback(fullText);
+      });
+    } else {
+      openWhatsAppShareFallback(fullText);
+    }
+    return;
+  }
+
+  const ch = CHANNEL_LINKS[type];
+  if (!ch) return;
+  const fullText = `${ch.text} ${ch.url}`;
+
+  if (navigator.share) {
+    navigator.share({ title: ch.title, text: ch.text, url: ch.url }).catch((err) => {
+      if (err && err.name === "AbortError") return;
+      openWhatsAppShareFallback(fullText);
+    });
+  } else {
+    openWhatsAppShareFallback(fullText);
+  }
+}
+
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     closeNameModal();
     closeSubmitModal();
     closeExitExamModal();
+    closeShareModal();
   }
 });
 
