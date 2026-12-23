@@ -16,6 +16,8 @@
   <meta property="og:title" content="Prem Kumar — JAC Board Class 10 (Matric) 2027 Free Online Practice Portal">
   <meta property="og:description" content="100% फ्री ऑनलाइन प्रैक्टिस — जानिए आपका असली JAC मैट्रिक 2027 बोर्ड एग्जाम कैसा होने वाला है! 80-अंक फुल मॉक, 44-अंक चैप्टर टेस्ट, सेल्फ कॉपी जाँच व प्रिंटेबल मार्कशीट के साथ।">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#450a0a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23450a0a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23ef4444' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='28' fill='%23fcd34d'%3EPK%3C/text%3E%3C/svg%3E">
 
   <!-- Tailwind CSS CDN & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -70,7 +72,7 @@
   <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
     <h3 class="text-lg font-extrabold text-slate-900 mb-1">🎓 छात्र का नाम दर्ज करें (Student Name)</h3>
     <p class="text-xs text-slate-500 mb-4">यह नाम आपके एग्जाम हॉल और प्रिंटेबल JAC मार्कशीट पर दिखाई देगा।</p>
-    <input id="student-name-input" type="text" maxlength="40" placeholder="उदाहरण: राहुल कुमार / प्रिया कुमारी" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-600 focus:outline-none text-sm font-semibold mb-4">
+    <input id="student-name-input" type="text" maxlength="40" onkeydown="handleNameKeydown(event)" placeholder="उदाहरण: राहुल कुमार / प्रिया कुमारी" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-600 focus:outline-none text-sm font-semibold mb-4">
     <div class="flex justify-end gap-2">
       <button type="button" onclick="closeNameModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">रद्द करें</button>
       <button type="button" onclick="saveStudentName()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700">सेव करें ✔</button>
@@ -121,6 +123,10 @@
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
+        <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 border border-red-300/60 text-white text-xs font-extrabold shadow-sm transition">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <span>Prem GenZ • फैमिली से जुड़ें</span>
+        </a>
         <button type="button" onclick="openNameModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-rose-300/30 text-xs font-bold transition">
           <span>🎓</span>
           <span id="nav-student-name">छात्र (नाम बदलें)</span>
@@ -375,6 +381,24 @@
           </p>
         </div>
 
+        <!-- YouTube Channel Family Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-red-900/80 via-neutral-900 to-red-900/80 border border-red-400/50 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shadow-lg shrink-0 ring-2 ring-red-300/40">
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </div>
+            <div>
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300">YouTube Channel</span>
+              <h3 class="text-lg sm:text-xl font-black text-white leading-tight">Prem GenZ</h3>
+              <p class="text-xs sm:text-sm text-rose-100/85 mt-0.5">YouTube पर सब्सक्राइब करें और Prem GenZ फैमिली से जुड़ें।</p>
+            </div>
+          </div>
+          <a href="https://youtube.com/@premgenz?si=9BrsyJdfF0FIYltP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-red-600/30 transition active:scale-[0.98]">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span>Subscribe करें और फैमिली से जुड़ें</span>
+          </a>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-red-400">Created By</p>
@@ -454,7 +478,7 @@
           <span id="q-topic-text" class="text-xs font-bold text-slate-500"></span>
         </div>
 
-        <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-5"></h3>
+        <h3 id="q-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line mb-5"></h3>
 
         <!-- MCQ Area -->
         <div id="q-mcq-area" class="space-y-3"></div>
@@ -5336,6 +5360,7 @@ function openNameModal() {
   document.getElementById("student-name-input").focus();
 }
 function closeNameModal() { document.getElementById("name-modal").classList.add("hidden"); }
+function handleNameKeydown(e) { if (e.key === "Enter") saveStudentName(); }
 function saveStudentName() {
   const val = document.getElementById("student-name-input").value.trim();
   studentName = val || "छात्र (Student)";
@@ -5482,23 +5507,24 @@ function launchFullSubjectMock() {
   }
 
   const mustIdxSet = new Set(SYLLABUS[subject].map((c, i) => c.p === "Must-Do" ? i : -1).filter(i => i !== -1));
-  const mcqPool = set === "set2"
-    ? [...shuffle(bank.mcqs.filter(q => mustIdxSet.has(q.c))), ...shuffle(bank.mcqs.filter(q => !mustIdxSet.has(q.c)))]
-    : shuffle(bank.mcqs);
+  const orderPool = (list) => set === "set2"
+    ? [...shuffle(list.filter(q => mustIdxSet.has(q.c))), ...shuffle(list.filter(q => !mustIdxSet.has(q.c)))]
+    : shuffle(list);
+  const mcqPool = orderPool(bank.mcqs);
 
   const mcqs = pickUnique(mcqPool, bank.mcqs, 30).map(q => ({
     type: "mcq", section: "A", marks: 1, topic: set === "set2" ? "Must-Do PYQ" : "बोर्ड फाइनल",
     question: q.q, options: q.o, correctIndex: q.a, explanation: q.e
   }));
-  const s2 = pickUnique(shuffle(bank.subjs.filter(q => q.m === 2)), bank.subjs, 8).map(q => ({
+  const s2 = pickUnique(orderPool(bank.subjs.filter(q => q.m === 2)), bank.subjs, 8).map(q => ({
     type: "subj", section: "B", marks: 2, topic: "अति लघु (किन्हीं 6)",
     question: q.q, modelAnswer: q.ans, keywords: q.kw || []
   }));
-  const s3 = pickUnique(shuffle(bank.subjs.filter(q => q.m === 3)), bank.subjs, 8).map(q => ({
+  const s3 = pickUnique(orderPool(bank.subjs.filter(q => q.m === 3)), bank.subjs, 8).map(q => ({
     type: "subj", section: "C", marks: 3, topic: "लघु उत्तरीय (किन्हीं 6)",
     question: q.q, modelAnswer: q.ans, keywords: q.kw || []
   }));
-  const s5 = pickUnique(shuffle(bank.subjs.filter(q => q.m === 5)), bank.subjs, 6).map(q => ({
+  const s5 = pickUnique(orderPool(bank.subjs.filter(q => q.m === 5)), bank.subjs, 6).map(q => ({
     type: "subj", section: "D", marks: 5, topic: "दीर्घ उत्तरीय (किन्हीं 4)",
     question: q.q, modelAnswer: q.ans, keywords: q.kw || []
   }));
@@ -5740,7 +5766,7 @@ function openSubmitModal() {
   const lines = secs.map(s => {
     const r = activeExam.sectionRules[s];
     const done = getSectionAttempted(s);
-    return `<div>• <strong>${r.name}:</strong> ${done} / ${r.req} उत्तर दिए गए</div>`;
+    return `<div>• <strong>${escapeHtml(r.name)}:</strong> ${done} / ${r.req} उत्तर दिए गए</div>`;
   }).join("");
   document.getElementById("submit-modal-details").innerHTML = lines;
   document.getElementById("submit-modal").classList.remove("hidden");
@@ -6018,7 +6044,7 @@ function printMarksheet() {
     const s = calc.secSummary[sec];
     const r = rec.sectionRules[sec];
     return `<tr>
-      <td style="border:1px solid #334155; padding:8px; font-weight:700;">${r ? r.name : 'खंड ' + sec}</td>
+      <td style="border:1px solid #334155; padding:8px; font-weight:700;">${r ? escapeHtml(r.name) : 'खंड ' + escapeHtml(sec)}</td>
       <td style="border:1px solid #334155; padding:8px; text-align:center;">${s.maxM}</td>
       <td style="border:1px solid #334155; padding:8px; text-align:center; font-weight:800;">${s.score}</td>
     </tr>`;
@@ -6055,7 +6081,7 @@ function printMarksheet() {
         </tbody>
       </table>
       <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800; padding-top:8px;">
-        <span>परिणाम / डिवीज़न: ${rec.division}</span>
+        <span>परिणाम / डिवीज़न: ${escapeHtml(rec.division)}</span>
         <span>Created by Prem Kumar — JAC Class 10 Portal</span>
       </div>
     </div>
@@ -6227,6 +6253,21 @@ function renderHistory() {
     </div>
   `).join("");
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeNameModal();
+    closeSubmitModal();
+    closeExitExamModal();
+  }
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (currentView === "exam" && activeExam) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
 
 window.onload = initApp;
 </script>
