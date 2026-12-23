@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <!-- Google tag (gtag.js) — GA4 Analytics (Class 10 Portal) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LN2ZRTWE0P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LN2ZRTWE0P');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prem Kumar — JAC Board Class 10 (Matric) 2027 Free Online Practice Portal (Hindi Medium)</title>
@@ -19,7 +27,7 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans Devanagari', 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #eef7f5;
+      background-color: #faf5f5;
       color: #0f172a;
     }
     /* Ruled Notebook Answer Sheet */
@@ -55,17 +63,17 @@
 <body class="min-h-screen flex flex-col">
 
 <!-- ==================== TOAST NOTIFICATION ==================== -->
-<div id="toast-box" class="hidden fixed top-5 right-5 z-[120] max-w-sm bg-emerald-950 text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-teal-400 text-sm font-semibold"></div>
+<div id="toast-box" class="hidden fixed top-5 right-5 z-[120] max-w-sm bg-neutral-950 text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-red-500 text-sm font-semibold"></div>
 
 <!-- ==================== EDIT STUDENT NAME MODAL ==================== -->
 <div id="name-modal" class="hidden fixed inset-0 z-[110] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
   <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
     <h3 class="text-lg font-extrabold text-slate-900 mb-1">🎓 छात्र का नाम दर्ज करें (Student Name)</h3>
     <p class="text-xs text-slate-500 mb-4">यह नाम आपके एग्जाम हॉल और प्रिंटेबल JAC मार्कशीट पर दिखाई देगा।</p>
-    <input id="student-name-input" type="text" maxlength="40" placeholder="उदाहरण: राहुल कुमार / प्रिया कुमारी" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:outline-none text-sm font-semibold mb-4">
+    <input id="student-name-input" type="text" maxlength="40" placeholder="उदाहरण: राहुल कुमार / प्रिया कुमारी" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-600 focus:outline-none text-sm font-semibold mb-4">
     <div class="flex justify-end gap-2">
       <button type="button" onclick="closeNameModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-bold hover:bg-slate-50">रद्द करें</button>
-      <button type="button" onclick="saveStudentName()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700">सेव करें ✔</button>
+      <button type="button" onclick="saveStudentName()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700">सेव करें ✔</button>
     </div>
   </div>
 </div>
@@ -90,8 +98,8 @@
       यदि आप अभी वापस जाएँगे, तो इस चल रहे टेस्ट का अनसेव्ड डेटा हट जाएगा। क्या आप होम पोर्टल पर वापस जाना चाहते हैं?
     </p>
     <div class="flex justify-end gap-2.5">
-      <button type="button" onclick="closeExitExamModal()" class="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-bold hover:bg-teal-700 shadow-sm">टेस्ट जारी रखें</button>
-      <button type="button" onclick="confirmExitExam()" class="px-4 py-2.5 rounded-xl bg-red-600 text-white text-sm font-bold hover:bg-red-700 shadow-sm">हाँ, वापस जाएँ</button>
+      <button type="button" onclick="closeExitExamModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 shadow-sm">टेस्ट जारी रखें</button>
+      <button type="button" onclick="confirmExitExam()" class="px-4 py-2.5 rounded-xl bg-red-50 border border-red-300 text-red-700 text-sm font-bold hover:bg-red-100">हाँ, वापस जाएँ</button>
     </div>
   </div>
 </div>
@@ -99,41 +107,41 @@
 <!-- ==================== MAIN PORTAL SHELL ==================== -->
 <div id="app-shell" class="flex-1 flex flex-col">
   <!-- Top Navbar -->
-  <header class="sticky top-0 z-50 bg-gradient-to-r from-emerald-950 via-teal-950 to-emerald-900 text-white border-b-4 border-teal-400 shadow-lg">
+  <header class="sticky top-0 z-50 bg-gradient-to-r from-neutral-950 via-red-950 to-rose-950 text-white border-b-4 border-red-500 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-amber-400 text-white font-black text-lg flex items-center justify-center shadow-md shrink-0 ring-2 ring-white/25">PK</div>
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-500 text-white font-black text-lg flex items-center justify-center shadow-md shrink-0 ring-2 ring-amber-300/40">PK</div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight">JAC Board Class 10 (Matric) 2027 — Online Practice Portal</h1>
-            <a href="#creator-tribute" onclick="scrollToCreator(event)" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/60 text-teal-100 text-xs font-extrabold hover:bg-teal-400/30 transition">👑 Created by Prem Kumar</a>
+            <a href="#creator-tribute" onclick="scrollToCreator(event)" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/60 text-amber-200 text-xs font-extrabold hover:bg-red-500/35 transition">👑 Created by Prem Kumar</a>
           </div>
-          <p class="text-xs text-teal-100/85 mt-0.5">100% फ्री ऑनलाइन प्रैक्टिस • हिंदी माध्यम • 100 चैप्टर्स • 80M बोर्ड मॉक &amp; 44M मिनी मॉक</p>
+          <p class="text-xs text-rose-100/85 mt-0.5">100% फ्री ऑनलाइन प्रैक्टिस • हिंदी माध्यम • 100 चैप्टर्स • 80M बोर्ड मॉक &amp; 44M मिनी मॉक</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="openNameModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-teal-300/30 text-xs font-bold transition">
+        <button type="button" onclick="openNameModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-rose-300/30 text-xs font-bold transition">
           <span>🎓</span>
           <span id="nav-student-name">छात्र (नाम बदलें)</span>
-          <span class="text-teal-300">✎</span>
+          <span class="text-amber-300">✎</span>
         </button>
-        <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-teal-300/20 text-xs font-bold text-teal-100">
+        <div class="px-3 py-1.5 rounded-xl bg-white/10 border border-rose-300/20 text-xs font-bold text-rose-100">
           ✅ <span id="nav-chap-count">0/100</span>
         </div>
       </div>
     </div>
 
     <!-- 3 Main Navigation Tabs -->
-    <div class="bg-emerald-950/75 border-t border-white/10">
+    <div class="bg-black/40 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 py-2 grid grid-cols-3 gap-2">
-        <button type="button" data-tab="launcher" onclick="switchTab('launcher')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-teal-600 text-white shadow">
+        <button type="button" data-tab="launcher" onclick="switchTab('launcher')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow-md shadow-red-900/40">
           <span>🏠</span><span>टेस्ट लॉन्चर</span>
         </button>
-        <button type="button" data-tab="syllabus" onclick="switchTab('syllabus')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-teal-100/80 hover:bg-white/10">
+        <button type="button" data-tab="syllabus" onclick="switchTab('syllabus')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-rose-100/80 hover:bg-white/10">
           <span>📚</span><span>100 चैप्टर्स चेकलिस्ट</span>
         </button>
-        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-teal-100/80 hover:bg-white/10">
+        <button type="button" data-tab="history" onclick="switchTab('history')" class="nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-rose-100/80 hover:bg-white/10">
           <span>📊</span><span>मेरा टेस्ट रिकॉर्ड</span>
         </button>
       </div>
@@ -145,102 +153,102 @@
 
     <!-- ==================== TAB 1: HOME — 2-MODE LAUNCHER ==================== -->
     <section id="tab-launcher" class="tab-section space-y-6">
-      <div class="bg-gradient-to-br from-teal-900 via-emerald-900 to-teal-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg border border-teal-600/50 space-y-4">
+      <div class="bg-gradient-to-br from-red-800 via-red-900 to-neutral-950 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-red-500/40 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div class="max-w-2xl">
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="inline-block px-3 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/60 text-teal-100 text-xs font-extrabold">🌐 100% फ्री ऑनलाइन प्रैक्टिस पोर्टल</span>
-              <span class="inline-block px-3 py-0.5 rounded-full bg-rose-500/25 border border-rose-300/60 text-rose-100 text-xs font-extrabold">🔥 JAC मैट्रिक 2027 स्पेशल</span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-white/15 border border-white/30 text-white text-xs font-extrabold">🌐 100% फ्री ऑनलाइन प्रैक्टिस पोर्टल</span>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/60 text-amber-200 text-xs font-extrabold">🔥 JAC मैट्रिक 2027 स्पेशल</span>
             </div>
             <h2 class="text-lg sm:text-2xl font-black leading-snug">जानिए आपका असली JAC बोर्ड कक्षा 10 (मैट्रिक) 2027 एग्जाम कैसा होने वाला है!</h2>
-            <p class="text-xs sm:text-sm text-teal-100/90 mt-1.5 leading-relaxed">
+            <p class="text-xs sm:text-sm text-rose-100/90 mt-1.5 leading-relaxed">
               बिल्कुल फ्री ऑनलाइन प्रैक्टिस करें — असली बोर्ड परीक्षा जैसा पैटर्न (80 अंक), लाइव टाइमर, सेल्फ कॉपी जाँच और गणित, विज्ञान, सामाजिक विज्ञान, हिंदी-A, अंग्रेज़ी व संस्कृत के सभी 100 चैप्टर्स के साथ।
             </p>
           </div>
           <div class="flex gap-2.5 text-center">
-            <div class="bg-white/10 px-3.5 py-2.5 rounded-2xl border border-teal-300/20">
-              <div class="text-lg font-black text-teal-300">100</div>
-              <div class="text-[11px] text-teal-100 font-semibold">चैप्टर्स</div>
+            <div class="bg-black/30 px-3.5 py-2.5 rounded-2xl border border-red-400/30">
+              <div class="text-lg font-black text-amber-300">100</div>
+              <div class="text-[11px] text-rose-100 font-semibold">चैप्टर्स</div>
             </div>
-            <div class="bg-white/10 px-3.5 py-2.5 rounded-2xl border border-rose-300/20">
-              <div class="text-lg font-black text-rose-300">80</div>
-              <div class="text-[11px] text-teal-100 font-semibold">फुल मॉक</div>
+            <div class="bg-black/30 px-3.5 py-2.5 rounded-2xl border border-red-400/30">
+              <div class="text-lg font-black text-white">80</div>
+              <div class="text-[11px] text-rose-100 font-semibold">फुल मॉक</div>
             </div>
-            <div class="bg-white/10 px-3.5 py-2.5 rounded-2xl border border-amber-300/20">
-              <div class="text-lg font-black text-amber-300">44</div>
-              <div class="text-[11px] text-teal-100 font-semibold">मिनी मॉक</div>
+            <div class="bg-black/30 px-3.5 py-2.5 rounded-2xl border border-red-400/30">
+              <div class="text-lg font-black text-rose-300">44</div>
+              <div class="text-[11px] text-rose-100 font-semibold">मिनी मॉक</div>
             </div>
           </div>
         </div>
-        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] sm:text-xs font-bold text-teal-100">
-          <span class="px-2.5 py-1 rounded-lg bg-white/10">✅ 100% फ्री ऑनलाइन प्रैक्टिस</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10">🎯 बिल्कुल असली बोर्ड एग्जाम पैटर्न</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10">⏱️ लाइव टाइमर व तुरंत स्कोर</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/10">✍️ सेल्फ कॉपी जाँच व प्रिंटेबल मार्कशीट</span>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/15 text-[11px] sm:text-xs font-bold text-rose-50">
+          <span class="px-2.5 py-1 rounded-lg bg-black/25 border border-white/10">✅ 100% फ्री ऑनलाइन प्रैक्टिस</span>
+          <span class="px-2.5 py-1 rounded-lg bg-black/25 border border-white/10">🎯 बिल्कुल असली बोर्ड एग्जाम पैटर्न</span>
+          <span class="px-2.5 py-1 rounded-lg bg-black/25 border border-white/10">⏱️ लाइव टाइमर व तुरंत स्कोर</span>
+          <span class="px-2.5 py-1 rounded-lg bg-black/25 border border-white/10">✍️ सेल्फ कॉपी जाँच व प्रिंटेबल मार्कशीट</span>
         </div>
       </div>
 
       <!-- Clean 2-Column Launcher -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Mode A: Chapter-Wise Mini Mock (44 Marks) -->
-        <div class="bg-white rounded-2xl shadow-md border border-teal-200/80 overflow-hidden flex flex-col">
-          <div class="px-5 py-4 bg-gradient-to-r from-teal-50 to-emerald-50 border-b border-teal-100 flex items-center justify-between gap-2">
+        <div class="bg-white rounded-2xl shadow-md border border-red-200/80 overflow-hidden flex flex-col">
+          <div class="px-5 py-4 bg-gradient-to-r from-red-50 to-rose-50 border-b border-red-100 flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-base font-extrabold text-teal-950">📘 Mode A: चैप्टर-वाइज़ ऑनलाइन प्रैक्टिस</h3>
+              <h3 class="text-base font-extrabold text-red-950">📘 Mode A: चैप्टर-वाइज़ ऑनलाइन प्रैक्टिस</h3>
               <p class="text-xs text-slate-600 mt-0.5">किसी भी एक चैप्टर की पूरी तैयारी फ्री में जाँचें</p>
             </div>
-            <span class="px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-extrabold shrink-0">44 अंक • 60 मि.</span>
+            <span class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold shrink-0">44 अंक • 60 मि.</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-4">
-              <div class="bg-teal-50/50 border border-dashed border-teal-300 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
-                <div class="font-extrabold text-teal-900">सटीक पैटर्न (कुल 25 प्रश्न = 44 अंक):</div>
+              <div class="bg-red-50/50 border border-dashed border-red-300 rounded-xl p-3.5 text-xs text-slate-700 space-y-1">
+                <div class="font-extrabold text-red-900">सटीक पैटर्न (कुल 25 प्रश्न = 44 अंक):</div>
                 <div class="flex flex-wrap gap-1.5 pt-1">
-                  <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 font-bold">खंड A: 15 MCQ (15M)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-red-100 text-red-800 font-bold">खंड A: 15 MCQ (15M)</span>
                   <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">खंड B: 4×2M (8M)</span>
                   <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-bold">खंड C: 3×3M (9M)</span>
-                  <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-bold">खंड D: 3×4M (12M)</span>
+                  <span class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 font-bold">खंड D: 3×4M (12M)</span>
                 </div>
               </div>
 
               <div>
                 <label for="cw-subject" class="block text-xs font-extrabold text-slate-700 mb-1.5">1. विषय चुनें (Subject)</label>
-                <select id="cw-subject" onchange="populateChapterDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"></select>
+                <select id="cw-subject" onchange="populateChapterDropdown()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-red-600 focus:outline-none"></select>
               </div>
 
               <div>
                 <label for="cw-chapter" class="block text-xs font-extrabold text-slate-700 mb-1.5">2. चैप्टर चुनें (Chapter — कुल 100 उपलब्ध)</label>
-                <select id="cw-chapter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"></select>
+                <select id="cw-chapter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-red-600 focus:outline-none"></select>
               </div>
             </div>
 
-            <button type="button" onclick="launchChapterMiniMock()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-teal-600/25 transition active:scale-[0.99]">
+            <button type="button" onclick="launchChapterMiniMock()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-extrabold text-sm shadow-lg shadow-red-600/25 transition active:scale-[0.99]">
               🚀 44-अंक ऑनलाइन प्रैक्टिस शुरू करें
             </button>
           </div>
         </div>
 
         <!-- Mode B: Full Subject JAC Board Mock (80M) -->
-        <div class="bg-white rounded-2xl shadow-md border border-rose-200/80 overflow-hidden flex flex-col">
-          <div class="px-5 py-4 bg-gradient-to-r from-rose-50 to-orange-50 border-b border-rose-100 flex items-center justify-between gap-2">
+        <div class="bg-white rounded-2xl shadow-md border border-amber-200/90 overflow-hidden flex flex-col">
+          <div class="px-5 py-4 bg-gradient-to-r from-neutral-900 via-red-950 to-neutral-900 border-b border-amber-500/40 flex items-center justify-between gap-2 text-white">
             <div>
-              <h3 class="text-base font-extrabold text-rose-950">🎯 Mode B: फुल सब्जेक्ट JAC बोर्ड मॉक</h3>
-              <p class="text-xs text-slate-600 mt-0.5">असली 2027 मैट्रिक फाइनल एग्जाम जैसा अनुभव (3 घंटे)</p>
+              <h3 class="text-base font-extrabold text-amber-300">🎯 Mode B: फुल सब्जेक्ट JAC बोर्ड मॉक</h3>
+              <p class="text-xs text-rose-100/80 mt-0.5">असली 2027 मैट्रिक फाइनल एग्जाम जैसा अनुभव (3 घंटे)</p>
             </div>
-            <span id="mock-marks-badge" class="px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-extrabold shrink-0">80 अंक • 180 मि.</span>
+            <span id="mock-marks-badge" class="px-3 py-1 rounded-full bg-amber-400 text-neutral-950 text-xs font-extrabold shrink-0">80 अंक • 180 मि.</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
             <div class="space-y-4">
-              <div id="mock-pattern-box" class="bg-rose-50/70 border border-dashed border-rose-300 rounded-xl p-3.5 text-xs text-slate-800 space-y-1"></div>
+              <div id="mock-pattern-box" class="bg-amber-50/70 border border-dashed border-amber-400 rounded-xl p-3.5 text-xs text-slate-800 space-y-1"></div>
 
               <div>
                 <label for="mock-subject" class="block text-xs font-extrabold text-slate-700 mb-1.5">1. विषय चुनें (सभी 6 विषय — 80 अंक फाइनल पैटर्न)</label>
-                <select id="mock-subject" onchange="updateMockPatternUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-rose-500 focus:outline-none"></select>
+                <select id="mock-subject" onchange="updateMockPatternUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-red-600 focus:outline-none"></select>
               </div>
 
               <div>
                 <label for="mock-set" class="block text-xs font-extrabold text-slate-700 mb-1.5">2. मॉक टेस्ट सेट चुनें</label>
-                <select id="mock-set" onchange="updateMockPatternUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-rose-500 focus:outline-none">
+                <select id="mock-set" onchange="updateMockPatternUI()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:border-red-600 focus:outline-none">
                   <option value="set1">Set 1: ऑफिशियल बोर्ड फाइनल पैटर्न (3 घंटे)</option>
                   <option value="set2">Set 2: Must-Do हाई-वेटेज स्पेशल पेपर (3 घंटे)</option>
                   <option value="set3">Set 3: रैपिड फायर OMR ऑब्जेक्टिव टेस्ट (20 मिनट)</option>
@@ -248,7 +256,7 @@
               </div>
             </div>
 
-            <button type="button" onclick="launchFullSubjectMock()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white font-extrabold text-sm shadow-lg shadow-rose-600/25 transition active:scale-[0.99]">
+            <button type="button" onclick="launchFullSubjectMock()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-neutral-900 via-red-900 to-neutral-900 hover:from-black hover:via-red-800 hover:to-black text-amber-300 border border-amber-400/40 font-extrabold text-sm shadow-lg shadow-neutral-900/25 transition active:scale-[0.99]">
               🎯 फुल बोर्ड मॉक टेस्ट शुरू करें
             </button>
           </div>
@@ -259,26 +267,26 @@
     <!-- ==================== TAB 2: 100 CHAPTERS CHECKLIST ==================== -->
     <section id="tab-syllabus" class="tab-section hidden space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-teal-900 text-white text-xs font-extrabold shadow-sm transition">⬅ होम पर वापस जाएँ</button>
-        <span class="text-xs font-bold text-teal-800">📚 100 चैप्टर्स चेकलिस्ट</span>
+        <button type="button" onclick="goBackHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-red-900 text-white text-xs font-extrabold shadow-sm transition">⬅ होम पर वापस जाएँ</button>
+        <span class="text-xs font-bold text-red-800">📚 100 चैप्टर्स चेकलिस्ट</span>
       </div>
-      <div class="bg-white rounded-2xl shadow-md border border-teal-200/80 p-5">
+      <div class="bg-white rounded-2xl shadow-md border border-red-200/80 p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-extrabold text-slate-900">📚 JAC Board Class 10 (2026–27) ऑफिशियल 100 चैप्टर्स चेकलिस्ट</h2>
             <p class="text-xs text-slate-500 mt-0.5">पढ़े हुए चैप्टर पर टिक करें, मुख्य बिंदु पढ़ें या सीधे फ्री 44-अंक ऑनलाइन टेस्ट दें।</p>
           </div>
           <div class="text-right">
-            <span id="syl-overall-text" class="text-sm font-extrabold text-teal-700">0 / 100 पूर्ण (0%)</span>
+            <span id="syl-overall-text" class="text-sm font-extrabold text-red-700">0 / 100 पूर्ण (0%)</span>
           </div>
         </div>
-        <div class="w-full h-3 bg-teal-100 rounded-full overflow-hidden mb-4">
-          <div id="syl-overall-bar" class="h-full bg-gradient-to-r from-teal-600 via-emerald-500 to-rose-500 transition-all duration-300" style="width:0%"></div>
+        <div class="w-full h-3 bg-red-100 rounded-full overflow-hidden mb-4">
+          <div id="syl-overall-bar" class="h-full bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 transition-all duration-300" style="width:0%"></div>
         </div>
 
         <!-- Quick Chapter Search -->
         <div class="mb-4">
-          <input id="syl-search-input" type="text" oninput="setSylSearch(this.value)" placeholder="🔍 किसी भी चैप्टर का नाम खोजें (जैसे: त्रिकोणमिति, विद्युत, सूरदास, राष्ट्रवाद)..." class="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-teal-50/40 text-sm font-semibold text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none">
+          <input id="syl-search-input" type="text" oninput="setSylSearch(this.value)" placeholder="🔍 किसी भी चैप्टर का नाम खोजें (जैसे: त्रिकोणमिति, विद्युत, सूरदास, राष्ट्रवाद)..." class="w-full px-3.5 py-2.5 rounded-xl border border-red-200 bg-red-50/40 text-sm font-semibold text-slate-900 focus:border-red-600 focus:bg-white focus:outline-none">
         </div>
 
         <!-- Subject Filter Pills -->
@@ -303,8 +311,8 @@
     <!-- ==================== TAB 3: PERMANENT TEST RECORD ==================== -->
     <section id="tab-history" class="tab-section hidden space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <button type="button" onclick="goBackHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-950 hover:bg-teal-900 text-white text-xs font-extrabold shadow-sm transition">⬅ होम पर वापस जाएँ</button>
-        <span class="text-xs font-bold text-teal-800">📊 मेरा टेस्ट रिकॉर्ड</span>
+        <button type="button" onclick="goBackHome()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-neutral-900 hover:bg-red-900 text-white text-xs font-extrabold shadow-sm transition">⬅ होम पर वापस जाएँ</button>
+        <span class="text-xs font-bold text-red-800">📊 मेरा टेस्ट रिकॉर्ड</span>
       </div>
       <!-- Stats Cards -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -314,7 +322,7 @@
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <p class="text-xs font-bold text-slate-500">औसत प्रतिशत (Avg %)</p>
-          <p id="stat-avg-pct" class="text-2xl font-black text-teal-600 mt-1">0%</p>
+          <p id="stat-avg-pct" class="text-2xl font-black text-red-600 mt-1">0%</p>
         </div>
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
           <p class="text-xs font-bold text-slate-500">सर्वश्रेष्ठ स्कोर (Best)</p>
@@ -338,61 +346,61 @@
   </main>
 
   <!-- Floating Creator Pill -->
-  <a href="#creator-tribute" onclick="scrollToCreator(event)" class="no-print fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-emerald-950 to-teal-900 text-teal-200 border-2 border-teal-400 text-xs font-extrabold shadow-xl hover:scale-105 transition">
+  <a href="#creator-tribute" onclick="scrollToCreator(event)" class="no-print fixed bottom-4 right-4 z-40 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-neutral-950 to-red-900 text-amber-300 border-2 border-red-500 text-xs font-extrabold shadow-xl hover:scale-105 transition">
     ✨ Created by Prem Kumar
   </a>
 
   <!-- ==================== PREM KUMAR CREATOR & TRIBUTE SECTION ==================== -->
   <footer id="creator-tribute" class="max-w-7xl w-full mx-auto px-4 pb-16 pt-4">
-    <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white border-2 border-teal-400/40 shadow-2xl">
-      <div class="h-1.5 bg-gradient-to-r from-teal-400 via-emerald-300 to-rose-400"></div>
+    <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-neutral-950 via-red-950 to-neutral-950 text-white border-2 border-red-500/40 shadow-2xl">
+      <div class="h-1.5 bg-gradient-to-r from-red-500 via-rose-500 to-amber-400"></div>
       <div class="p-6 sm:p-8 space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div class="flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-400 text-white font-black text-2xl flex items-center justify-center shadow-lg shrink-0">PK</div>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 via-rose-600 to-amber-400 text-white font-black text-2xl flex items-center justify-center shadow-lg shrink-0 ring-2 ring-amber-300/30">PK</div>
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300/50 text-teal-200 text-xs font-extrabold mb-1">⭐ Official Creator &amp; Visionary</span>
-              <h2 class="text-xl sm:text-2xl font-black">प्रेम कुमार <span class="text-teal-300">(Prem Kumar)</span></h2>
-              <p class="text-xs sm:text-sm text-teal-100/80">Founder, Mastermind &amp; Chief Guide — JAC Board Class 10 (Matric) 2027 Online Practice Portal</p>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-400/50 text-amber-200 text-xs font-extrabold mb-1">⭐ Official Creator &amp; Visionary</span>
+              <h2 class="text-xl sm:text-2xl font-black">प्रेम कुमार <span class="text-amber-400">(Prem Kumar)</span></h2>
+              <p class="text-xs sm:text-sm text-rose-100/80">Founder, Mastermind &amp; Chief Guide — JAC Board Class 10 (Matric) 2027 Online Practice Portal</p>
             </div>
           </div>
-          <span class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-300/40 text-rose-200 text-xs font-extrabold">🌐 100% Free Online Practice</span>
+          <span class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-extrabold">🌐 100% Free Online Practice</span>
         </div>
 
         <div class="bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5">
-          <h3 class="text-sm font-extrabold text-teal-300 mb-1.5">🏆 निर्माता के बारे में (About Prem Kumar)</h3>
-          <p class="text-xs sm:text-sm text-teal-50/90 leading-relaxed">
+          <h3 class="text-sm font-extrabold text-amber-300 mb-1.5">🏆 निर्माता के बारे में (About Prem Kumar)</h3>
+          <p class="text-xs sm:text-sm text-rose-50/90 leading-relaxed">
             यह संपूर्ण <strong>JAC Board Class 10 Matric (2026–27) Free Online Practice Portal</strong> झारखंड बोर्ड के विद्यार्थियों को यह अनुभव कराने के लिए बनाया गया है कि <strong>उनका असली मैट्रिक बोर्ड एग्जाम कैसा होने वाला है</strong>।
-            अत्यंत दूरदर्शिता, परिश्रम और समर्पण के साथ <strong class="text-teal-300">प्रेम कुमार (Prem Kumar)</strong> द्वारा तैयार इस 100% फ्री ऑनलाइन पोर्टल में कक्षा 10 (हिंदी माध्यम) के सभी 6 विषयों के 100 लेटेस्ट चैप्टर्स, असली 80-अंक बोर्ड मॉक टेस्ट, 44-अंक चैप्टर प्रैक्टिस टेस्ट और स्मार्ट सेल्फ कॉपी जाँच एक ही जगह उपलब्ध हैं।
+            अत्यंत दूरदर्शिता, परिश्रम और समर्पण के साथ <strong class="text-amber-300">प्रेम कुमार (Prem Kumar)</strong> द्वारा तैयार इस 100% फ्री ऑनलाइन पोर्टल में कक्षा 10 (हिंदी माध्यम) के सभी 6 विषयों के 100 लेटेस्ट चैप्टर्स, असली 80-अंक बोर्ड मॉक टेस्ट, 44-अंक चैप्टर प्रैक्टिस टेस्ट और स्मार्ट सेल्फ कॉपी जाँच एक ही जगह उपलब्ध हैं।
           </p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-teal-300">Created By</p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-red-400">Created By</p>
             <p class="text-base font-extrabold mt-1">Prem Kumar</p>
-            <p class="text-xs text-teal-200/70">प्रेम कुमार (निर्माता एवं डेवलपर)</p>
+            <p class="text-xs text-rose-200/70">प्रेम कुमार (निर्माता एवं डेवलपर)</p>
           </div>
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Master By</p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Master By</p>
             <p class="text-base font-extrabold mt-1">Prem Kumar</p>
-            <p class="text-xs text-teal-200/70">प्रेम कुमार (सिलेबस एवं टेस्ट मास्टर)</p>
+            <p class="text-xs text-rose-200/70">प्रेम कुमार (सिलेबस एवं टेस्ट मास्टर)</p>
           </div>
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Guided By</p>
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">Guided By</p>
             <p class="text-base font-extrabold mt-1">Prem Kumar</p>
-            <p class="text-xs text-teal-200/70">प्रेम कुमार (प्रमुख मार्गदर्शक)</p>
+            <p class="text-xs text-rose-200/70">प्रेम कुमार (प्रमुख मार्गदर्शक)</p>
           </div>
-          <div class="bg-white/5 border border-teal-400/40 rounded-2xl p-4">
-            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-300">Contact By</p>
+          <div class="bg-white/5 border border-red-400/40 rounded-2xl p-4">
+            <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">Contact By</p>
             <p class="text-base font-extrabold mt-1">Prem Kumar</p>
-            <a id="prem-email-display" href="mailto:prem108official@gmail.com" class="block text-xs text-teal-300 break-all my-1.5 hover:underline">prem108official@gmail.com</a>
-            <p class="text-[11px] text-teal-200/70">🔒 आधिकारिक संपर्क (Official Contact)</p>
+            <a id="prem-email-display" href="mailto:prem108official@gmail.com" class="block text-xs text-amber-300 break-all my-1.5 hover:underline">prem108official@gmail.com</a>
+            <p class="text-[11px] text-rose-200/70">🔒 आधिकारिक संपर्क (Official Contact)</p>
           </div>
         </div>
 
-        <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs text-teal-200/70">
-          <span>© 2026–27 <strong class="text-teal-300">Prem Kumar</strong> • JAC Board Class 10 (Matric) Online Practice Portal.</span>
+        <div class="pt-4 border-t border-white/10 flex flex-wrap justify-between gap-2 text-xs text-rose-200/70">
+          <span>© 2026–27 <strong class="text-amber-300">Prem Kumar</strong> • JAC Board Class 10 (Matric) Online Practice Portal.</span>
           <span>Created by Prem Kumar | Master by Prem Kumar | Guided by Prem Kumar</span>
         </div>
       </div>
@@ -401,9 +409,9 @@
 </div>
 
 <!-- ==================== EXAM HALL VIEW ==================== -->
-<div id="exam-hall-view" class="hidden min-h-screen flex flex-col bg-[#eef7f5]">
+<div id="exam-hall-view" class="hidden min-h-screen flex flex-col bg-[#faf5f5]">
   <!-- Sticky Exam Topbar -->
-  <header class="sticky top-0 z-50 bg-emerald-950 text-white border-b-4 border-teal-400 shadow-lg px-4 py-3">
+  <header class="sticky top-0 z-50 bg-gradient-to-r from-neutral-950 via-red-950 to-neutral-950 text-white border-b-4 border-red-500 shadow-lg px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="openExitExamModal()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-extrabold transition shrink-0">⬅ वापस</button>
@@ -416,7 +424,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2.5 flex-wrap">
-        <div id="exam-timer" class="px-3.5 py-1.5 rounded-xl bg-teal-950 border-2 border-teal-300 text-teal-200 font-black text-base tabular-nums">00:00</div>
+        <div id="exam-timer" class="px-3.5 py-1.5 rounded-xl bg-black/50 border-2 border-amber-400 text-amber-300 font-black text-base tabular-nums">00:00</div>
         <button type="button" onclick="openSubmitModal()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow transition">✔ पेपर सबमिट करें</button>
       </div>
     </div>
@@ -439,7 +447,7 @@
       <div>
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="q-num-badge" class="px-3 py-1 rounded-lg bg-teal-100 text-teal-800 text-xs font-extrabold">प्रश्न 1 / 25</span>
+            <span id="q-num-badge" class="px-3 py-1 rounded-lg bg-red-100 text-red-800 text-xs font-extrabold">प्रश्न 1 / 25</span>
             <span id="q-marks-badge" class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">1 अंक</span>
             <span id="q-sec-badge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-extrabold">खंड A</span>
           </div>
@@ -457,7 +465,7 @@
             <span>✍️ उत्तर-पुस्तिका (स्पष्ट बिंदुओं में उत्तर लिखें):</span>
             <span id="subj-word-info" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">शब्द: 0 | सुझाव: 30-40 शब्द</span>
           </div>
-          <textarea id="subj-textarea" oninput="handleSubjInput()" placeholder="यहाँ अपना उत्तर लिखें..." class="ruled-notebook w-full min-h-[240px] p-4 rounded-xl border-2 border-slate-300 focus:border-teal-600 focus:outline-none text-sm sm:text-base text-slate-900 resize-y"></textarea>
+          <textarea id="subj-textarea" oninput="handleSubjInput()" placeholder="यहाँ अपना उत्तर लिखें..." class="ruled-notebook w-full min-h-[240px] p-4 rounded-xl border-2 border-slate-300 focus:border-red-600 focus:outline-none text-sm sm:text-base text-slate-900 resize-y"></textarea>
         </div>
       </div>
 
@@ -468,7 +476,7 @@
           <button type="button" onclick="toggleMarkForReview()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs sm:text-sm font-bold">📌 रिव्यू मार्क</button>
           <button type="button" onclick="clearCurrentAnswer()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs sm:text-sm font-bold hover:bg-slate-50">🧹 उत्तर हटाएँ</button>
         </div>
-        <button type="button" onclick="saveAndNextQuestion()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow">सेव और अगला ➡</button>
+        <button type="button" onclick="saveAndNextQuestion()" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow">सेव और अगला ➡</button>
       </div>
     </div>
 
@@ -483,15 +491,15 @@
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> उत्तर दिया (<span id="cnt-ans">0</span>)</div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-600 inline-block"></span> रिव्यू मार्क (<span id="cnt-mark">0</span>)</div>
         <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block"></span> उत्तर नहीं (<span id="cnt-unans">0</span>)</div>
-        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-teal-600 inline-block"></span> वर्तमान प्रश्न</div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-red-600 inline-block"></span> वर्तमान प्रश्न</div>
       </div>
     </aside>
   </div>
 </div>
 
 <!-- ==================== RESULT & SELF COPY EVALUATION VIEW ==================== -->
-<div id="result-view" class="hidden min-h-screen flex flex-col bg-[#eef7f5]">
-  <header class="sticky top-0 z-50 bg-emerald-950 text-white border-b-4 border-teal-400 shadow-lg px-4 py-3">
+<div id="result-view" class="hidden min-h-screen flex flex-col bg-[#faf5f5]">
+  <header class="sticky top-0 z-50 bg-gradient-to-r from-neutral-950 via-red-950 to-neutral-950 text-white border-b-4 border-red-500 shadow-lg px-4 py-3">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2.5">
         <button type="button" onclick="goBackFromResult()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs sm:text-sm font-extrabold transition shrink-0">⬅ वापस</button>
@@ -502,29 +510,29 @@
       </div>
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="printMarksheet()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">🖨️ प्रिंट / PDF मार्कशीट</button>
-        <button type="button" onclick="exitResultToTab('history')" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold">📊 टेस्ट रिकॉर्ड</button>
-        <button type="button" onclick="exitResultToTab('launcher')" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold">🏠 होम पोर्टल</button>
+        <button type="button" onclick="exitResultToTab('history')" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-neutral-950 text-xs font-extrabold">📊 टेस्ट रिकॉर्ड</button>
+        <button type="button" onclick="exitResultToTab('launcher')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">🏠 होम पोर्टल</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-7xl w-full mx-auto px-4 py-6 space-y-5 flex-1">
     <!-- Top Summary Banner -->
-    <div class="bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 text-white rounded-2xl p-5 sm:p-6 shadow-xl border border-teal-600/50 flex flex-wrap items-center justify-between gap-5">
+    <div class="bg-gradient-to-r from-neutral-950 via-red-900 to-neutral-950 text-white rounded-2xl p-5 sm:p-6 shadow-xl border border-red-500/40 flex flex-wrap items-center justify-between gap-5">
       <div class="space-y-1">
-        <span id="res-mode-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-teal-400/20 border border-teal-300 text-teal-100 text-xs font-extrabold"></span>
+        <span id="res-mode-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-red-500/25 border border-red-300 text-amber-200 text-xs font-extrabold"></span>
         <h2 id="res-title" class="text-lg sm:text-xl font-black"></h2>
         <p id="res-meta" class="text-xs text-slate-300"></p>
-        <p id="res-breakdown" class="text-xs sm:text-sm text-teal-200 font-bold pt-1"></p>
+        <p id="res-breakdown" class="text-xs sm:text-sm text-amber-200 font-bold pt-1"></p>
       </div>
       <div class="flex flex-wrap items-center gap-4 sm:gap-6">
         <div class="text-center">
           <div class="text-[11px] text-slate-300 font-semibold">कुल अंक</div>
-          <div id="res-total-score" class="text-2xl sm:text-3xl font-black text-teal-300">0 / 80</div>
+          <div id="res-total-score" class="text-2xl sm:text-3xl font-black text-amber-300">0 / 80</div>
         </div>
         <div class="text-center">
           <div class="text-[11px] text-slate-300 font-semibold">प्रतिशत</div>
-          <div id="res-pct" class="text-2xl sm:text-3xl font-black text-rose-300">0%</div>
+          <div id="res-pct" class="text-2xl sm:text-3xl font-black text-emerald-300">0%</div>
         </div>
         <div class="text-center">
           <div class="text-[11px] text-slate-300 font-semibold">JAC डिवीज़न</div>
@@ -536,7 +544,7 @@
     <!-- Result Sub-Tabs -->
     <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200">
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="res-tab-subj-btn" onclick="switchResultTab('subj')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 text-white">✍️ सेल्फ कॉपी जाँच (Subjective)</button>
+        <button type="button" id="res-tab-subj-btn" onclick="switchResultTab('subj')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white">✍️ सेल्फ कॉपी जाँच (Subjective)</button>
         <button type="button" id="res-tab-mcq-btn" onclick="switchResultTab('mcq')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100">✅ ऑब्जेक्टिव उत्तर कुंजी (MCQ)</button>
       </div>
       <button type="button" id="save-eval-btn" onclick="saveFinalEvaluation()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow">💾 फाइनल अंक सेव करें</button>
@@ -560,7 +568,7 @@
 const OFFICIAL_CONTACT_EMAIL = "prem108official@gmail.com";
 
 /* ============================================================================
-   1. OFFICIAL 2026-27 JAC BOARD SYLLABUS (6 SUBJECTS, EXACT 98 CHAPTERS)
+   1. OFFICIAL 2026-27 JAC BOARD CLASS 10 SYLLABUS (6 SUBJECTS, EXACT 100 CHAPTERS)
    ============================================================================ */
 const SUBJECT_META = {
   "Mathematics": {
@@ -625,7 +633,7 @@ const SYLLABUS = {
       "id": "mat_4",
       "n": "समांतर श्रेढ़ियाँ (Arithmetic Progressions)",
       "p": "Must-Do",
-      "tip": "nवाँ पद a_n = a + (n-1)d; n पदों का योग S_n = (n/2)[2a + (n-1)d] = (n/2)(a + l)।"
+      "tip": "nवाँ पद aₙ = a + (n-1)d; n पदों का योग Sₙ = (n/2)[2a + (n-1)d] = (n/2)(a + l)।"
     },
     {
       "id": "mat_5",
@@ -1642,11 +1650,11 @@ const Q_BANK = {
         "c": 4,
         "m": 2,
         "q": "A.P. : 2, 7, 12, ... के प्रथम 10 पदों का योग ज्ञात कीजिए।",
-        "ans": "a = 2, d = 5, n = 10। S_10 = (10/2)[2(2) + (10-1)(5)] = 5[4 + 45] = 5 × 49 = 245।",
+        "ans": "a = 2, d = 5, n = 10। S₁₀ = (10/2)[2(2) + (10-1)(5)] = 5[4 + 45] = 5 × 49 = 245।",
         "kw": [
           "a = 2",
           "d = 5",
-          "S_10",
+          "S₁₀",
           "245"
         ]
       },
@@ -1726,7 +1734,7 @@ const Q_BANK = {
         "c": 4,
         "m": 3,
         "q": "दो अंकों वाली कितनी संख्याएँ 3 से विभाज्य हैं?",
-        "ans": "दो अंकों की 3 से विभाज्य संख्याएँ: 12, 15, 18, ..., 99। यहाँ a = 12, d = 3, a_n = 99। 12 + (n-1)3 = 99 ⇒ (n-1)3 = 87 ⇒ n-1 = 29 ⇒ n = 30 संख्याएँ।",
+        "ans": "दो अंकों की 3 से विभाज्य संख्याएँ: 12, 15, 18, ..., 99। यहाँ a = 12, d = 3, aₙ = 99। 12 + (n-1)3 = 99 ⇒ (n-1)3 = 87 ⇒ n-1 = 29 ⇒ n = 30 संख्याएँ।",
         "kw": [
           "12",
           "99",
@@ -1985,13 +1993,13 @@ const Q_BANK = {
         "c": 3,
         "q": "एल्केन (संतृप्त हाइड्रोकार्बन) का सामान्य सूत्र क्या है?",
         "o": [
-          "C_nH_{2n+2}",
-          "C_nH_{2n}",
-          "C_nH_{2n-2}",
-          "C_nH_n"
+          "CₙH₂ₙ₊₂",
+          "CₙH₂ₙ",
+          "CₙH₂ₙ₋₂",
+          "CₙHₙ"
         ],
         "a": 0,
-        "e": "एल्केन = C_nH_{2n+2}, एल्कीन = C_nH_{2n}, एल्काइन = C_nH_{2n-2}।"
+        "e": "एल्केन = CₙH₂ₙ₊₂, एल्कीन = CₙH₂ₙ, एल्काइन = CₙH₂ₙ₋₂।"
       },
       {
         "c": 3,
@@ -2494,7 +2502,7 @@ const Q_BANK = {
         "c": 10,
         "m": 5,
         "q": "प्रतिरोधों के श्रेणीक्रम और पार्श्वक्रम संयोजन के लिए तुल्य प्रतिरोध का व्यंजक व्युत्पन्न कीजिए।",
-        "ans": "श्रेणीक्रम में सभी प्रतिरोधों में धारा I समान रहती है और V = V1 + V2 + V3 ⇒ IR = IR1 + IR2 + IR3 ⇒ R_s = R1 + R2 + R3। पार्श्वक्रम में विभवांतर V समान रहता है और I = I1 + I2 + I3 ⇒ V/R_p = V/R1 + V/R2 + V/R3 ⇒ 1/R_p = 1/R1 + 1/R2 + 1/R3।",
+        "ans": "श्रेणीक्रम में सभी प्रतिरोधों में धारा I समान रहती है और V = V1 + V2 + V3 ⇒ IR = IR1 + IR2 + IR3 ⇒ Rₛ = R1 + R2 + R3। पार्श्वक्रम में विभवांतर V समान रहता है और I = I1 + I2 + I3 ⇒ V/Rₚ = V/R1 + V/R2 + V/R3 ⇒ 1/Rₚ = 1/R1 + 1/R2 + 1/R3।",
         "kw": [
           "V = V1 + V2",
           "R1 + R2 + R3",
@@ -5148,6 +5156,12 @@ function saveSyllabus() {
   updateNavbarChapCount();
 }
 
+function trackGA(eventName, params) {
+  try {
+    if (typeof gtag === "function") gtag("event", eventName, params || {});
+  } catch {}
+}
+
 function showToast(msg) {
   const box = document.getElementById("toast-box");
   box.textContent = msg;
@@ -5276,8 +5290,8 @@ function switchTab(tab, fromPopState = false) {
   document.querySelectorAll(".nav-tab-btn").forEach(btn => {
     const active = btn.dataset.tab === tab;
     btn.className = active
-      ? "nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-teal-600 text-white shadow"
-      : "nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-teal-100/80 hover:bg-white/10";
+      ? "nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 bg-red-600 text-white shadow"
+      : "nav-tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-1.5 text-rose-100/80 hover:bg-white/10";
   });
   if (!fromPopState && changed) {
     safePushState({ portalView: "home", tab });
@@ -5337,7 +5351,7 @@ function populateChapterDropdown() {
   chSel.innerHTML = "";
   SYLLABUS[subj].forEach((ch, idx) => {
     const icon = ch.p === "Must-Do" ? "🔴" : ch.p === "Medium" ? "🟡" : "🟢";
-    chSel.add(new Option(`${idx + 1}. ${escapeHtml(ch.n)} (${icon} ${ch.p})`, idx));
+    chSel.add(new Option(`${idx + 1}. ${ch.n} (${icon} ${ch.p})`, idx));
   });
 }
 
@@ -5348,11 +5362,11 @@ function updateMockPatternUI() {
 
   if (set === "set3") {
     badge.textContent = "30 अंक • 20 मि.";
-    box.innerHTML = `<div class="font-extrabold text-rose-950">रैपिड फायर OMR ऑब्जेक्टिव टेस्ट (30 अंक):</div>
+    box.innerHTML = `<div class="font-extrabold text-amber-950">रैपिड फायर OMR ऑब्जेक्टिव टेस्ट (30 अंक):</div>
       <div>• खंड A: <strong>30 MCQ</strong> × 1M = 30 अंक (सभी अनिवार्य, समय 20 मिनट)</div>`;
   } else {
     badge.textContent = "80 अंक • 180 मि.";
-    box.innerHTML = `<div class="font-extrabold text-rose-950">JAC मैट्रिक फाइनल बोर्ड पैटर्न (कुल 80 अंक):</div>
+    box.innerHTML = `<div class="font-extrabold text-amber-950">JAC मैट्रिक फाइनल बोर्ड पैटर्न (कुल 80 अंक):</div>
       <div>• खंड A: <strong>30 MCQ</strong> × 1M = 30M (सभी अनिवार्य)</div>
       <div>• खंड B: 8 में से <strong>6 प्रश्न</strong> × 2M = 12M | खंड C: 8 में से <strong>6 प्रश्न</strong> × 3M = 18M</div>
       <div>• खंड D: 6 में से <strong>4 प्रश्न</strong> × 5M = 20M</div>`;
@@ -5447,7 +5461,7 @@ function launchChapterMiniMock(forcedSubj, forcedChapIdx) {
   });
 }
 
-/* Mode B: Exact 80M (Geo 70M) Full Subject JAC Board Mock */
+/* Mode B: Exact 80M Full Subject JAC Board Matric Mock */
 function launchFullSubjectMock() {
   const subject = document.getElementById("mock-subject").value;
   const set = document.getElementById("mock-set").value;
@@ -5533,6 +5547,7 @@ function startExam(config) {
   renderExamQuestion();
   renderPalette();
   startTimer();
+  trackGA("test_started", { subject: activeExam.subject, mode: activeExam.modeLabel });
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -5564,7 +5579,7 @@ function updateTimerDisplay() {
   if (sec <= 300) {
     el.className = "px-3.5 py-1.5 rounded-xl bg-red-900 border-2 border-red-400 text-red-100 font-black text-base tabular-nums timer-danger";
   } else {
-    el.className = "px-3.5 py-1.5 rounded-xl bg-teal-950 border-2 border-teal-300 text-teal-200 font-black text-base tabular-nums";
+    el.className = "px-3.5 py-1.5 rounded-xl bg-black/50 border-2 border-amber-400 text-amber-300 font-black text-base tabular-nums";
   }
 }
 
@@ -5587,7 +5602,7 @@ function renderSectionTabs() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = sec === curSec
-      ? "px-3.5 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-extrabold shadow"
+      ? "px-3.5 py-1.5 rounded-lg bg-red-600 text-white text-xs font-extrabold shadow"
       : "px-3.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold";
     btn.textContent = `${rule.name} (${done}/${rule.req})`;
     btn.onclick = () => {
@@ -5604,7 +5619,7 @@ function renderSectionTabs() {
     banner.classList.remove("hidden");
     document.getElementById("exam-choice-text").innerHTML = `
       <span>📌 निर्देश: ${curRule.total} में से किन्हीं <strong>${curRule.req} प्रश्नों</strong> के उत्तर दें (अधिकतम ${curRule.maxM} अंक)।</span>
-      <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-rose-950">आपने उत्तर लिखे: ${done} / ${curRule.req}</span>
+      <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950">आपने उत्तर लिखे: ${done} / ${curRule.req}</span>
     `;
   } else {
     banner.classList.add("hidden");
@@ -5633,9 +5648,9 @@ function renderExamQuestion() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = selected
-        ? "w-full text-left p-3.5 rounded-xl border-2 border-teal-600 bg-teal-50 text-teal-950 font-bold text-sm flex items-center gap-3 transition"
-        : "w-full text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-teal-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm flex items-center gap-3 transition";
-      btn.innerHTML = `<span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-600 border border-slate-300'}">${letters[oIdx]}</span><span>${escapeHtml(opt)}</span>`;
+        ? "w-full text-left p-3.5 rounded-xl border-2 border-red-600 bg-red-50 text-red-950 font-bold text-sm flex items-center gap-3 transition"
+        : "w-full text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-red-300 hover:bg-slate-50 text-slate-800 font-semibold text-sm flex items-center gap-3 transition";
+      btn.innerHTML = `<span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${selected ? 'bg-red-600 text-white' : 'bg-slate-100 text-slate-600 border border-slate-300'}">${letters[oIdx]}</span><span>${escapeHtml(opt)}</span>`;
       btn.onclick = () => {
         activeExam.answers[idx] = oIdx;
         renderExamQuestion();
@@ -5704,7 +5719,7 @@ function renderPalette() {
     if (isMark) { cls += "bg-purple-600 text-white "; cMark++; }
     else if (has) { cls += "bg-emerald-500 text-white "; cAns++; }
     else { cls += "bg-slate-200 text-slate-700 hover:bg-slate-300 "; cUnans++; }
-    if (isCur) cls += "ring-2 ring-teal-600 ring-offset-2";
+    if (isCur) cls += "ring-2 ring-red-600 ring-offset-2";
 
     const btn = document.createElement("button");
     btn.type = "button";
@@ -5733,7 +5748,7 @@ function openSubmitModal() {
 function closeSubmitModal() { document.getElementById("submit-modal").classList.add("hidden"); }
 
 /* ============================================================================
-   7. RESULT & OFFLINE SELF COPY EVALUATION (BEST-N SECTION CAP ENFORCED)
+   7. RESULT & SMART SELF COPY EVALUATION (BEST-N SECTION CAP ENFORCED)
    ============================================================================ */
 function getJACDivision(pct) {
   if (pct >= 75) return "Distinction (75%+)";
@@ -5836,6 +5851,7 @@ function finalizeExamSubmission() {
   activeExam = null;
   testHistory.unshift(record);
   saveHistory();
+  trackGA("test_completed", { subject: record.subject, mode: record.modeLabel, score_pct: record.pct });
   openResultView(record.id, true);
 }
 
@@ -5886,11 +5902,11 @@ function switchResultTab(tab) {
 
   if (tab === "subj") {
     sPan.classList.remove("hidden"); mPan.classList.add("hidden");
-    sBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 text-white";
+    sBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white";
     mBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100";
   } else {
     mPan.classList.remove("hidden"); sPan.classList.add("hidden");
-    mBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 text-white";
+    mBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-red-600 text-white";
     sBtn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100";
   }
 }
@@ -5930,7 +5946,7 @@ function renderResultPanels(rec) {
 
       card.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-teal-800 bg-teal-50 px-2.5 py-1 rounded-lg">प्रश्न ${idx + 1} • खंड ${escapeHtml(it.section)} (${it.marks} अंक)</span>
+          <span class="text-xs font-extrabold text-red-800 bg-red-50 px-2.5 py-1 rounded-lg">प्रश्न ${idx + 1} • खंड ${escapeHtml(it.section)} (${it.marks} अंक)</span>
           <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">दिए गए अंक: ${it.awardedMarks} / ${it.marks}</span>
         </div>
         <h4 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(it.question)}</h4>
@@ -5945,7 +5961,7 @@ function renderResultPanels(rec) {
             ${kwTags ? `<div class="flex flex-wrap gap-1 mt-2 pt-2 border-t border-emerald-200">${kwTags}</div>` : ""}
           </div>
         </div>
-        <div class="text-xs font-semibold text-teal-800 bg-teal-50/70 px-3 py-2 rounded-lg border border-teal-200">${escapeHtml(smartHint)}</div>
+        <div class="text-xs font-semibold text-red-800 bg-red-50/70 px-3 py-2 rounded-lg border border-red-200">${escapeHtml(smartHint)}</div>
         <div class="flex flex-wrap items-center gap-1.5 pt-1">
           <span class="text-xs font-extrabold text-slate-800 mr-1">स्वयं अंक दें:</span>
           ${pills}
@@ -6059,7 +6075,7 @@ function exitResultToTab(tab, fromPopState = false) {
 }
 
 /* ============================================================================
-   8. 98 CHAPTERS CHECKLIST TAB
+   8. 100 CHAPTERS CHECKLIST TAB
    ============================================================================ */
 function renderSyllabus() {
   const totalCh = TOTAL_CHAPTERS;
@@ -6074,7 +6090,7 @@ function renderSyllabus() {
   const allBtn = document.createElement("button");
   allBtn.type = "button";
   allBtn.className = currentSylSubj === "ALL"
-    ? "px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold shadow"
+    ? "px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-extrabold shadow"
     : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold";
   allBtn.textContent = `सभी 6 विषय (${doneCh}/${totalCh})`;
   allBtn.onclick = () => { currentSylSubj = "ALL"; renderSyllabus(); };
@@ -6085,7 +6101,7 @@ function renderSyllabus() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = currentSylSubj === s
-      ? "px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-extrabold shadow"
+      ? "px-3 py-1.5 rounded-xl bg-red-600 text-white text-xs font-extrabold shadow"
       : "px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold";
     btn.textContent = `${SUBJECT_META[s].short} (${sDone}/${SYLLABUS[s].length})`;
     btn.onclick = () => { currentSylSubj = s; renderSyllabus(); };
@@ -6114,17 +6130,17 @@ function renderSyllabus() {
             <div>
               <div class="text-sm font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-900'}">${idx + 1}. ${escapeHtml(ch.n)}</div>
               <div class="flex flex-wrap gap-1.5 mt-1">
-                <span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold">${SUBJECT_META[s].short}</span>
+                <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 text-[11px] font-bold">${SUBJECT_META[s].short}</span>
                 <span class="px-2 py-0.5 rounded-md ${badgeCls} text-[11px] font-extrabold">${ch.p}</span>
               </div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="toggleQuickTip('tip_${ch.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">📖 मुख्य बिंदु</button>
-            <button type="button" onclick="launchChapterMiniMock('${s}', ${idx})" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">📝 टेस्ट दें (44M)</button>
+            <button type="button" onclick="launchChapterMiniMock('${s}', ${idx})" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">📝 टेस्ट दें (44M)</button>
           </div>
         </div>
-        <div id="tip_${ch.id}" class="hidden ml-7 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-rose-950 leading-relaxed">
+        <div id="tip_${ch.id}" class="hidden ml-7 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed">
           <strong>📌 क्विक रिवीजन:</strong> ${escapeHtml(ch.tip)}
         </div>
       `;
@@ -6203,10 +6219,10 @@ function renderHistory() {
     <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50">
       <div>
         <div class="text-sm font-extrabold text-slate-900">${escapeHtml(r.title)}</div>
-        <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.dateStr)} • ${escapeHtml(SUBJECT_META[r.subject]?.short || r.subject)} • <strong>${r.obtainedMarks}/${r.maxMarks} (${r.pct}%)</strong> • <span class="text-teal-700 font-bold">${escapeHtml(r.division)}</span></div>
+        <div class="text-xs text-slate-500 mt-0.5">${escapeHtml(r.dateStr)} • ${escapeHtml(SUBJECT_META[r.subject]?.short || r.subject)} • <strong>${r.obtainedMarks}/${r.maxMarks} (${r.pct}%)</strong> • <span class="text-red-700 font-bold">${escapeHtml(r.division)}</span></div>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openResultView('${r.id}')" class="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-extrabold shadow-sm">रिजल्ट / कॉपी जाँच</button>
+        <button type="button" onclick="openResultView('${r.id}')" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold shadow-sm">रिजल्ट / कॉपी जाँच</button>
       </div>
     </div>
   `).join("");
